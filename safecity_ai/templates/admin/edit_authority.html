@@ -1,0 +1,196 @@
+{##}
+{#{% extends 'admin/home.html' %}#}
+{#{% block body %}#}
+{#    <br><br><br><br>#}
+{#<br><br><br><br>#}
+{#<body>#}
+{##}
+{##}
+{##}
+{#<script>#}
+{#function confirmEdit() {#}
+{#    return confirm("Are you sure you want to update this authority?");#}
+{#}#}
+{#</script>#}
+{##}
+{#<div class="edit-page">#}
+{#    <div class="edit-card">#}
+{##}
+{#        <h2>Edit Authority</h2>#}
+{##}
+{#        <form method="POST" action="/myapp/edit_authority_post/" onsubmit="return confirmEdit()">#}
+{#            {% csrf_token %}#}
+{##}
+{#            <div class="mb-3">#}
+{#                <label>Name</label>#}
+{#                <input type="text" name="name" class="form-control" value="{{ i.name }}" required>#}
+{#            </div>#}
+{##}
+{#            <div class="mb-3">#}
+{#                <label>Department</label>#}
+{#                <input type="text" name="department" class="form-control" value="{{ i.department }}" required>#}
+{#            </div>#}
+{##}
+{#            <div class="mb-3">#}
+{#                <label>Email</label>#}
+{#                <input type="email" name="email" class="form-control" value="{{ i.email }}" required>#}
+{#            </div>#}
+{##}
+{#            <div class="mb-3">#}
+{#                <label>Phone</label>#}
+{#                <input type="text" name="phone" class="form-control" value="{{ i.phone }}" required>#}
+{#            </div>#}
+{##}
+{#            <div class="mb-4">#}
+{#                <label>Place</label>#}
+{#                <input type="text" name="place" class="form-control" value="{{ i.place }}" required>#}
+{#            </div>#}
+{##}
+{#            <input type="hidden" name="id" value="{{ i.id }}">#}
+{##}
+{#            <button type="submit" class="btn btn-primary">#}
+{#                Update Authority#}
+{#            </button>#}
+{#        </form>#}
+{##}
+{#    </div>#}
+{#</div>#}
+{#</body>#}
+{#{% endblock %}#}
+{##}
+{##}
+
+
+
+
+{% extends 'admin/home.html' %}
+{% block body %}
+
+<br><br><br><br>
+<br><br><br><br>
+
+<style>
+.edit-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.edit-card {
+    width: 480px;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(14px);
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 0 45px rgba(34, 247, 255, 0.18);
+}
+
+/* Title */
+.edit-card h2 {
+    text-align: center;
+    color: #22f7ff;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+/* Labels */
+.edit-card label {
+    color: #e5e7eb;
+    font-size: 14px;
+    margin-bottom: 6px;
+    display: block;
+}
+
+/* Inputs */
+.edit-card .form-control {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(34, 247, 255, 0.4);
+    border-radius: 10px;
+    padding: 12px;
+    color: #e5e7eb;
+    font-size: 14px;
+    outline: none;
+}
+
+.edit-card .form-control:focus {
+    border-color: #22f7ff;
+    box-shadow: 0 0 12px rgba(34, 247, 255, 0.6);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* Button */
+.edit-card button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 600;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, #22f7ff, #6366f1);
+    color: #020617;
+    transition: 0.3s;
+}
+
+.edit-card button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(34, 247, 255, 0.7);
+}
+</style>
+
+<script>
+function confirmEdit() {
+    return confirm("Are you sure you want to update this authority?");
+}
+</script>
+
+<div class="edit-page">
+    <div class="edit-card">
+
+        <h2>Edit Authority</h2>
+
+        <form method="POST" action="/myapp/edit_authority_post/" onsubmit="return confirmEdit()">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label>Name</label>
+                <input type="text" name="name" class="form-control"
+                       value="{{ i.name }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Department</label>
+                <input type="text" name="department" class="form-control"
+                       value="{{ i.department }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Email</label>
+                <input type="email" name="email" class="form-control"
+                       value="{{ i.email }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Phone</label>
+                <input type="text" name="phone" class="form-control"
+                       value="{{ i.phone }}" required>
+            </div>
+
+            <div class="mb-4">
+                <label>Place</label>
+                <input type="text" name="place" class="form-control"
+                       value="{{ i.place }}" required>
+            </div>
+
+            <input type="hidden" name="id" value="{{ i.id }}">
+
+            <button type="submit">
+                UPDATE AUTHORITY
+            </button>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,272 @@
+{#{% extends 'admin/home.html' %}#}
+{#{% block body %}#}
+{##}
+{#<style>#}
+{#.form-container {#}
+{#    display: flex;#}
+{#    justify-content: center;#}
+{#    margin-top: 60px;#}
+{##}
+{#    position: relative;#}
+{#    z-index: 50;#}
+{#}#}
+{##}
+{#.card-modern {#}
+{#    width: 600px;#}
+{#    padding: 30px;#}
+{#    background: rgba(0, 0, 0, 0.65);#}
+{#    border-radius: 14px;#}
+{#    box-shadow: 0 0 30px rgba(0, 255, 255, 0.25);#}
+{##}
+{#    position: relative;#}
+{#    z-index: 60;#}
+{#}#}
+{##}
+{#.form-title {#}
+{#    text-align: center;#}
+{#    font-size: 24px;#}
+{#    margin-bottom: 30px;#}
+{#    color: #00ffff;#}
+{#    font-weight: 600;#}
+{#}#}
+{##}
+{#.form-row {#}
+{#    display: grid;#}
+{#    grid-template-columns: 140px 1fr;#}
+{#    align-items: center;#}
+{#    margin-bottom: 18px;#}
+{#}#}
+{##}
+{#.form-label {#}
+{#    color: #ffffff;#}
+{#    font-size: 16px;#}
+{#    font-weight: 500;#}
+{#}#}
+{##}
+{#.form-control {#}
+{#    height: 48px;#}
+{#    font-size: 16px;#}
+{#    padding: 10px 14px;#}
+{#    background: rgba(255, 255, 255, 0.08);#}
+{#    border: 1px solid rgba(0, 255, 255, 0.35);#}
+{#    color: #ffffff;#}
+{#    border-radius: 6px;#}
+{#}#}
+{##}
+{#.form-control:focus {#}
+{#    background: rgba(255, 255, 255, 0.12);#}
+{#    border-color: #00ffff;#}
+{#    box-shadow: none;#}
+{#    color: #ffffff;#}
+{#}#}
+{##}
+{#.btn-submit {#}
+{#    margin-top: 20px;#}
+{#    font-size: 16px;#}
+{#    padding: 10px;#}
+{#}#}
+{#</style>#}
+{##}
+{#<br><br><br><br><br>#}
+{##}
+{#{% for i in messages %}#}
+{#    <p style="color: #00ffff; text-align:center;">{{ i }}</p>#}
+{#{% endfor %}#}
+{##}
+{#<div class="form-container">#}
+{#    <div class="card-modern">#}
+{##}
+{#        <div class="form-title">Add Authority</div>#}
+{##}
+{#        <form method="post" action="/myapp/add_authority_post/" >#}
+{#            {% csrf_token %}#}
+{##}
+{#            <div class="form-row">#}
+{#                <label class="form-label">Name</label>#}
+{#                <input type="text" class="form-control" name="name" required>#}
+{#            </div>#}
+{##}
+{#            <div class="form-row">#}
+{#                <label class="form-label">Department</label>#}
+{#                <input type="text" class="form-control" name="department" required>#}
+{#            </div>#}
+{##}
+{#            <div class="form-row">#}
+{#                <label class="form-label">Email</label>#}
+{#                <input type="email" class="form-control" name="email" required>#}
+{#            </div>#}
+{##}
+{#            <div class="form-row">#}
+{#                <label class="form-label">Phone</label>#}
+{#                <input type="number" class="form-control" name="phone" required>#}
+{#            </div>#}
+{##}
+{#            <div class="form-row">#}
+{#                <label class="form-label">Place</label>#}
+{#                <input type="text" class="form-control" name="place" required>#}
+{#            </div>#}
+{##}
+{#            <div class="text-center">#}
+{#                <button type="submit" class="btn btn-primary btn-block">add</button>#}
+{#            </div>#}
+{##}
+{#        </form>#}
+{##}
+{#    </div>#}
+{#</div>#}
+{##}
+{#{% endblock %}#}
+
+
+{% extends 'admin/home.html' %}
+{% block body %}
+
+<style>
+.form-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 60px;
+    position: relative;
+    z-index: 50;
+}
+
+.card-modern {
+    width: 600px;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.65);
+    border-radius: 14px;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.25);
+    position: relative;
+    z-index: 60;
+}
+
+.form-title {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 30px;
+    color: #00ffff;
+    font-weight: 600;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.form-label {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.form-control {
+    height: 48px;
+    font-size: 16px;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(0, 255, 255, 0.35);
+    color: #ffffff;
+    border-radius: 6px;
+}
+
+.form-control::placeholder {
+    color: #a0ffff;
+}
+
+.form-control:focus {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #00ffff;
+    box-shadow: none;
+    color: #ffffff;
+}
+
+.btn-submit {
+    margin-top: 20px;
+    font-size: 16px;
+    padding: 10px;
+}
+</style>
+
+<br><br><br><br><br>
+
+{% for i in messages %}
+    <p style="color:#00ffff; text-align:center;">{{ i }}</p>
+{% endfor %}
+
+<div class="form-container">
+    <div class="card-modern">
+
+        <div class="form-title">Add Authority</div>
+
+        <form method="post" action="/myapp/add_authority_post/">
+            {% csrf_token %}
+
+            <div class="form-row">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-control" name="name" required>
+            </div>
+
+            <div class="form-row">
+                <label class="form-label">Department</label>
+                <input type="text" class="form-control" name="department" required>
+            </div>
+
+            <div class="form-row">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" name="email" required>
+            </div>
+
+            <!-- ✅ PHONE WITH FRONTEND VALIDATION -->
+            <div class="form-row">
+                <label class="form-label">Phone</label>
+                <input
+                    type="tel"
+                    class="form-control"
+                    name="phone"
+                    id="phone"
+                    required
+                    pattern="[6-9][0-9]{9}"
+                    maxlength="10"
+                    minlength="10"
+                    title="Phone number must be 10 digits and start with 6, 7, 8, or 9"
+                    oninput="validatePhone(this)"
+                >
+            </div>
+
+            <div class="form-row">
+                <label class="form-label">Place</label>
+                <input type="text" class="form-control" name="place" required>
+            </div>
+
+             <div class="text-center">
+                <button type="submit" class="btn btn-primary btn-block">ADD AUTHORITY</button>
+             </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- ✅ FRONTEND PHONE VALIDATION SCRIPT -->
+<script>
+function validatePhone(input) {
+    // Allow digits only
+    input.value = input.value.replace(/\D/g, '');
+
+    // Max length 10
+    if (input.value.length > 10) {
+        input.value = input.value.slice(0, 10);
+    }
+
+    // Visual validation
+    if (/^[6-9][0-9]{9}$/.test(input.value)) {
+        input.style.borderColor = "#00ffcc"; // valid
+    } else {
+        input.style.borderColor = "#ff4d4d"; // invalid
+    }
+}
+</script>
+
+{% endblock %}

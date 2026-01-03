@@ -1,0 +1,231 @@
+{#{% extends 'admin/home.html' %}#}
+{#{% block body %}#}
+{#    <br><br><br>#}
+{#    <br><br><br>#}
+{#<body>#}
+{##}
+{##}
+{##}
+{##}
+{#{% for i in messages %}#}
+{#<div class="custom-message">{{ i }}</div>#}
+{#{% endfor %}#}
+{##}
+{#<div class="table-wrapper">#}
+{#    <h2>Authority Details</h2>#}
+{##}
+{#    <table class="table table-striped table-bordered">#}
+{#        <thead>#}
+{#            <tr>#}
+{#                <th>Sl No</th>#}
+{#                <th>Name</th>#}
+{#                <th>Department</th>#}
+{#                <th>Email</th>#}
+{#                <th>Phone</th>#}
+{#                <th>Place</th>#}
+{#                <th>Edit</th>#}
+{#                <th>Delete</th>#}
+{#            </tr>#}
+{#        </thead>#}
+{##}
+{#        <tbody>#}
+{#            {% for i in data %}#}
+{#            <tr>#}
+{#                <td>{{ forloop.counter }}</td>#}
+{#                <td>{{ i.name }}</td>#}
+{#                <td>{{ i.department }}</td>#}
+{#                <td>{{ i.email }}</td>#}
+{#                <td>{{ i.phone }}</td>#}
+{#                <td>{{ i.place }}</td>#}
+{##}
+{#                <td>#}
+{#                    <a href="/myapp/edit_authority_get/{{ i.id }}" class="btn-link edit"#}
+{#                       onclick="return confirm('Edit this authority?')">Edit</a>#}
+{#                </td>#}
+{##}
+{#                <td>#}
+{#                    <a href="/myapp/delete_authority/{{ i.id }}" class="btn-link delete"#}
+{#                       onclick="return confirm('Delete this authority?')">Delete</a>#}
+{#                </td>#}
+{#            </tr>#}
+{#            {% empty %}#}
+{#            <tr>#}
+{#                <td colspan="8" class="text-center">No authority records found</td>#}
+{#            </tr>#}
+{#            {% endfor %}#}
+{#        </tbody>#}
+{#    </table>#}
+{#</div>#}
+{##}
+{##}
+{##}
+{#</body>#}
+{##}
+{#    <br><br><br>#}
+{#    <br><br><br>#}
+{#    <br><br><br>#}
+{#{% endblock %}#}
+
+
+{% extends 'admin/home.html' %}
+{% block body %}
+
+<br><br><br>
+<br><br><br>
+
+<style>
+.authority-table-wrapper {
+    max-width: 1100px;
+    margin: auto;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(14px);
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 0 45px rgba(0, 255, 255, 0.15);
+}
+
+.authority-table-wrapper h2 {
+    text-align: center;
+    color: #22f7ff;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+/* Table */
+.authority-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 12px;
+}
+
+.authority-table thead th {
+    color: #94a3b8;
+    font-weight: 500;
+    font-size: 13px;
+    text-transform: uppercase;
+    padding-bottom: 10px;
+}
+
+.authority-table tbody tr {
+    background: rgba(255, 255, 255, 0.04);
+    transition: 0.3s;
+}
+
+.authority-table tbody tr:hover {
+    background: rgba(34, 247, 255, 0.08);
+}
+
+.authority-table td {
+    padding: 14px;
+    color: #e5e7eb;
+    font-size: 14px;
+}
+
+.authority-table tbody tr td:first-child {
+    border-radius: 10px 0 0 10px;
+}
+
+.authority-table tbody tr td:last-child {
+    border-radius: 0 10px 10px 0;
+}
+
+.action-link {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.action-edit {
+    color: #22f7ff;
+    border: 1px solid rgba(34,247,255,0.5);
+}
+
+.action-edit:hover {
+    background: #22f7ff;
+    color: #020617;
+}
+
+.action-delete {
+    color: #f87171;
+    border: 1px solid rgba(248,113,113,0.5);
+}
+
+.action-delete:hover {
+    background: #f87171;
+    color: #020617;
+}
+
+.custom-message {
+    max-width: 1100px;
+    margin: 0 auto 20px;
+    background: #16a34a;
+    color: #ecfdf5;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+</style>
+
+{% for i in messages %}
+<div class="custom-message">{{ i }}</div>
+{% endfor %}
+
+<div class="authority-table-wrapper">
+    <h2>Authority Details</h2>
+
+    <table class="authority-table">
+        <thead>
+            <tr>
+                <th>Sl No</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Place</th>
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for i in data %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ i.name }}</td>
+                <td>{{ i.department }}</td>
+                <td>{{ i.email }}</td>
+                <td>{{ i.phone }}</td>
+                <td>{{ i.place }}</td>
+
+                <td>
+                    <a href="/myapp/edit_authority_get/{{ i.id }}"
+                       class="action-link action-edit">
+                       Edit
+                    </a>
+                </td>
+
+                <td>
+                    <a href="/myapp/delete_authority/{{ i.id }}"
+                       class="action-link action-delete"
+                       onclick="return confirm('Delete this authority?')">
+                       Delete
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8" style="text-align:center; color:#94a3b8;">
+                    No authority records found
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<br><br><br>
+<br><br><br>
+
+{% endblock %}

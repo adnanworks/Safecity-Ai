@@ -1,0 +1,291 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>Safecity AI - Intelligent Urban Safety System</title>#}
+{#    <link href="/media/templatemo-nexus-style.css" rel="stylesheet">#}
+{##}
+{#    <style>#}
+{#        .login-wrapper {#}
+{#            height: 100vh;#}
+{#            display: flex;#}
+{#            align-items: center;#}
+{#            justify-content: center;#}
+{#        }#}
+{##}
+{#        .login-card {#}
+{#            width: 360px;#}
+{#            padding: 25px;#}
+{#            background: transparent;#}
+{#            border-radius: 12px;#}
+{#            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);#}
+{#        }#}
+{##}
+{#        .login-card h2 {#}
+{#            margin-bottom: 20px;#}
+{#            text-align: center;#}
+{#        }#}
+{##}
+{#        .form-control {#}
+{#            height: 38px;#}
+{#        }#}
+{##}
+{#        .btn {#}
+{#            margin-top: 10px;#}
+{#        }#}
+{#    </style>#}
+{#</head>#}
+{#<body id="top">#}
+{##}
+{##}
+{#    <div class="cyber-bg">#}
+{#        <div class="cyber-gradient"></div>#}
+{#        <div class="matrix-rain" id="matrixRain"></div>#}
+{#    </div>#}
+{#    <div class="particles" id="particlesContainer"></div>#}
+{#    <div class="data-streams" id="dataStreams"></div>#}
+{#    <div class="orb orb1"></div>#}
+{#    <div class="orb orb2"></div>#}
+{#    <div class="orb orb3"></div>#}
+{#    <div class="grid-overlay">#}
+{#        <div class="grid-lines"></div>#}
+{#        <div class="grid-glow"></div>#}
+{#    </div>#}
+{#    <div class="scanlines"></div>#}
+{#    <div class="noise-overlay"></div>#}
+{##}
+{#    <nav>#}
+{#        <div class="nav-container">#}
+{#            <a href="#top" class="logo">Safecity AI</a>#}
+{##}
+{#            <button class="mobile-menu-button" id="mobileMenuBtn">#}
+{#                <div class="hamburger">#}
+{#                    <span></span><span></span><span></span>#}
+{#                </div>#}
+{#            </button>#}
+{#        </div>#}
+{#    </nav>#}
+{##}
+{#{% for i in messages %}#}
+{#    <p style="color:#00ffff; text-align:center;">{{ i }}</p>#}
+{#{% endfor %}#}
+{##}
+{#    <div class="login-wrapper">#}
+{#        <div class="login-card">#}
+{#            <h2>Login</h2>#}
+{##}
+{#            <form action="/myapp/login_post/" method="POST">#}
+{#                {% csrf_token %}#}
+{#                <div class="form-group">#}
+{#                    <label for="username">Username</label>#}
+{#                    <input type="text" class="form-control" id="username" name="username"#}
+{#                           placeholder="Enter your username" required>#}
+{#                </div>#}
+{##}
+{#                <div class="form-group">#}
+{#                    <label for="password">Password</label>#}
+{#                    <input type="password" class="form-control" id="password" name="password"#}
+{#                           placeholder="Enter your password" required>#}
+{#                </div>#}
+{##}
+{#                <button type="submit" class="btn btn-primary btn-block">Login</button>#}
+{#            </form>#}
+{#        </div>#}
+{#    </div>#}
+{##}
+{#    <!-- Footer -->#}
+{#    <footer class="footer">#}
+{#        <div class="footer-content">#}
+{#            <div class="footer-links">#}
+{#                <a href="#">Privacy Policy</a>#}
+{#                <span class="footer-separator">•</span>#}
+{#                <a href="#">Terms & Conditions</a>#}
+{#                <span class="footer-separator">•</span>#}
+{#                <a href="#">Documentation</a>#}
+{#                <span class="footer-separator">•</span>#}
+{#                <a href="#">Support</a>#}
+{#            </div>#}
+{#            <div class="footer-bottom">#}
+{#                <p>&copy; 2025 Safecity AI. All rights reserved.</p>#}
+{#                <p class="footer-credit">#}
+{#                    Template by <a href="https://templatemo.com" target="_blank" rel="noopener nofollow">TemplateMo</a>#}
+{#                </p>#}
+{#            </div>#}
+{#        </div>#}
+{#    </footer>#}
+{##}
+{#    <script src="/media/templatemo-nexus-scripts.js"></script>#}
+{#</body>#}
+{#</html>#}
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safecity AI - Intelligent Urban Safety System</title>
+
+    <!-- Template CSS -->
+    <link href="/media/templatemo-nexus-style.css" rel="stylesheet">
+
+    <style>
+        /* ===== LOGIN ===== */
+        .login-wrapper {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .login-card {
+            width: 360px;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+            backdrop-filter: blur(6px);
+        }
+
+        .login-card h2 {
+            margin-bottom: 20px;
+            text-align: center;
+            color: #00ffff;
+        }
+
+        .form-control {
+            height: 38px;
+        }
+
+        .btn {
+            margin-top: 10px;
+        }
+
+        /* ===== MESSAGE FIX ===== */
+        .message-wrapper {
+            position: fixed;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            width: 100%;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .alert-message {
+            display: inline-block;
+            padding: 10px 22px;
+            margin-bottom: 10px;
+            background: rgba(0, 0, 0, 0.65);
+            border: 1px solid #00ffff;
+            border-radius: 8px;
+            color: #00ffff;
+            font-weight: 500;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <!-- ===== BACKGROUND EFFECTS ===== -->
+    <div class="cyber-bg">
+        <div class="cyber-gradient"></div>
+        <div class="matrix-rain" id="matrixRain"></div>
+    </div>
+    <div class="particles" id="particlesContainer"></div>
+    <div class="data-streams" id="dataStreams"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="grid-overlay">
+        <div class="grid-lines"></div>
+        <div class="grid-glow"></div>
+    </div>
+    <div class="scanlines"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav>
+        <div class="nav-container">
+            <a href="#top" class="logo">Safecity AI</a>
+
+            <button class="mobile-menu-button" id="mobileMenuBtn">
+                <div class="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== DJANGO MESSAGES (VISIBLE FIXED) ===== -->
+    <div class="message-wrapper">
+        {% for i in messages %}
+            <p class="alert-message">{{ i }}</p>
+        {% endfor %}
+    </div>
+
+    <!-- ===== LOGIN FORM ===== -->
+    <div class="login-wrapper">
+        <div class="login-card">
+            <h2>Login</h2>
+
+            <form action="/myapp/login_post/" method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" class="form-control" name="username"
+                           placeholder="Enter your username" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" class="form-control" name="password"
+                           placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    Login
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <span class="footer-separator">•</span>
+                <a href="#">Terms & Conditions</a>
+                <span class="footer-separator">•</span>
+                <a href="#">Documentation</a>
+                <span class="footer-separator">•</span>
+                <a href="#">Support</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Safecity AI. All rights reserved.</p>
+                <p class="footer-credit">
+                    Template by <a href="https://templatemo.com" target="_blank" rel="noopener nofollow">TemplateMo</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Template JS -->
+    <script src="/media/templatemo-nexus-scripts.js"></script>
+
+</body>
+</html>

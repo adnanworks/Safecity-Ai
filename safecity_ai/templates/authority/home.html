@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safecity AI - Intelligent Urban Safety System</title>
+    <link href="/media/templatemo-nexus-style.css" rel="stylesheet">
+
+    <style>
+        .cyber-bg,
+        .particles,
+        .data-streams,
+        .orb,
+        .grid-overlay,
+        .scanlines,
+        .noise-overlay {
+            pointer-events: none;
+        }
+
+        .page-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(0, 0, 0, 0.9);
+            min-width: 200px;
+            border-radius: 8px;
+            padding: 10px 0;
+            z-index: 999;
+        }
+
+        .dropdown-menu li {
+            list-style: none;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 10px 20px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .dropdown-menu a:hover {
+            background: rgba(0, 255, 255, 0.2);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+    </style>
+</head>
+<body id="top">
+
+    <div class="cyber-bg">
+        <div class="cyber-gradient"></div>
+        <div class="matrix-rain" id="matrixRain"></div>
+    </div>
+    <div class="particles" id="particlesContainer"></div>
+    <div class="data-streams" id="dataStreams"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="grid-overlay">
+        <div class="grid-lines"></div>
+        <div class="grid-glow"></div>
+    </div>
+    <div class="scanlines"></div>
+    <div class="noise-overlay"></div>
+    <nav>
+        <div class="nav-container">
+            <a href="/myapp/authority_home/" class="logo">AUTHORITY</a>
+
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="#">Complaint</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="/myapp/view_compl_get/">view complaint</a></li>
+{#                        <li><a href="/myapp/view_authority_get/">View Authority</a></li>#}
+                    </ul>
+                </li>
+
+
+{#                <li class="dropdown">#}
+{#                    <a href="#">Bus</a>#}
+{#                    <ul class="dropdown-menu">#}
+{#                        <li><a href="/myapp/add_bus_get/">Add Bus</a></li>#}
+{#                        <li><a href="/myapp/view_bus_get/">View Bus</a></li>#}
+{#                    </ul>#}
+{#                </li>#}
+{#                <li class="dropdown">#}
+{#                    <a href="#">Route</a>#}
+{#                    <ul class="dropdown-menu">#}
+{#                        <li><a href="/myapp/view_route_get/">View Route</a></li>#}
+{#                        <li><a href="/myapp/admin_view_stop/">View Stop</a></li>#}
+{##}
+{#                    </ul>#}
+{#                </li>#}
+{##}
+{#                <li class="dropdown">#}
+{#                    <a href="#">Place</a>#}
+{#                    <ul class="dropdown-menu">#}
+{#                        <li><a href="/myapp/add_place_get/">Add Place</a></li>#}
+{#                        <li><a href="/myapp/view_place_get/">View Place</a></li>#}
+{##}
+{#                    </ul>#}
+{#                </li>#}
+                <li><a href="/myapp/changepwd_authority_get/">Change Password</a></li>
+            </ul>
+
+            <div class="nav-bottom">
+                <a href="/myapp/logouts/" class="cyber-button">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-content">
+
+        {% block body %}
+
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-container">
+                <h1 class="hero-title">
+                    <span class="hero-nexus">SAFECITY</span><span class="hero-flow">AI</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Intelligent crime reporting and risk prediction for urban safety.
+                </p>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <section class="stats fade-up" id="stats">
+            <div class="stats-container">
+                <div class="stats-grid">
+                    <div class="stat-item"><span class="stat-number">24/7</span><span class="stat-label">Monitoring</span></div>
+                    <div class="stat-item"><span class="stat-number">AI</span><span class="stat-label">Prediction</span></div>
+                    <div class="stat-item"><span class="stat-number">100%</span><span class="stat-label">Secure</span></div>
+                    <div class="stat-item"><span class="stat-number">Smart</span><span class="stat-label">Navigation</span></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+            <section class="features fade-up" id="features">
+        <div class="features-container">
+            <div class="section-header">
+                <h2 class="section-title">Core Features</h2>
+                <p class="section-subtitle">
+                    AI-powered modules that improve public safety and support proactive law enforcement
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚨</div>
+                    <h3>Crime Reporting</h3>
+                    <p>Users can securely report crimes and safety concerns through an easy-to-use digital platform.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Risk Prediction</h3>
+                    <p>Machine learning models analyze complaints to predict crime type and risk level.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Priority Management</h3>
+                    <p>Authorities receive complaints based on predicted severity to ensure faster response.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Secure Data Handling</h3>
+                    <p>All complaint data is safely stored and processed using secure database systems.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🚌</div>
+                    <h3>Smart City Navigation</h3>
+                    <p>View bus routes, stops, and nearby places to plan safer travel within the city.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📍</div>
+                    <h3>Location-Based Insights</h3>
+                    <p>Integrates GIS and transportation data to improve awareness of city safety zones.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endblock %}
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Safecity AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/media/templatemo-nexus-scripts.js"></script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+{#{% extends 'admin/home.html' %}#}
+{#{% block body %}#}
+{##}
+{#<br><br><br><br>#}
+{#<br><br><br><br>#}
+{##}
+{#<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>#}
+{##}
+{#<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>#}
+{##}
+{#<script>#}
+{#function validateLatLng() {#}
+{#    const lat = document.getElementById("latitude").value.trim();#}
+{#    const lng = document.getElementById("longitude").value.trim();#}
+{##}
+{#    if (lat === "" || lng === "") {#}
+{#        alert("Please select location on map");#}
+{#        return false;#}
+{#    }#}
+{#    return true;#}
+{#}#}
+{#</script>#}
+{##}
+{#<style>#}
+{##map {#}
+{#    height: 400px;#}
+{#    width: 100%;#}
+{#    border-radius: 8px;#}
+{#}#}
+{#</style>#}
+{##}
+{#<body>#}
+{##}
+{#<div class="edit-page">#}
+{#    <div class="edit-card">#}
+{##}
+{#        <h2>Add Stop</h2>#}
+{##}
+{#        <form method="POST"#}
+{#              action="/myapp/add_stop_post/"#}
+{#              onsubmit="return validateLatLng()">#}
+{#            {% csrf_token %}#}
+{##}
+{#            <div class="mb-3">#}
+{#                <label>Stop Name</label>#}
+{#                <input type="text"#}
+{#                       name="stop_name"#}
+{#                       class="form-control"#}
+{#                       required>#}
+{#            </div>#}
+{##}
+{#            <div class="mb-3">#}
+{#                <label>Latitude</label>#}
+{#                <input type="text"#}
+{#                       id="latitude"#}
+{#                       name="latitude"#}
+{#                       class="form-control"#}
+{#                       readonly#}
+{#                       required>#}
+{#            </div>#}
+{##}
+{#            <div class="mb-3">#}
+{#                <label>Longitude</label>#}
+{#                <input type="text"#}
+{#                       id="longitude"#}
+{#                       name="longitude"#}
+{#                       class="form-control"#}
+{#                       readonly#}
+{#                       required>#}
+{#            </div>#}
+{##}
+{#            <div class="text-center mb-3">#}
+{#                <button type="button"#}
+{#                        class="btn btn-outline-primary"#}
+{#                        onclick="toggleMap()">#}
+{#                    📍 Select on Map#}
+{#                </button>#}
+{#            </div>#}
+{##}
+{#            <div id="map-container" style="display:none;" class="mb-4">#}
+{#                <div id="map"></div>#}
+{#            </div>#}
+{##}
+{#            <input type="hidden" name="id" value="{{ i.id }}">#}
+{##}
+{#            <button type="submit" class="btn btn-primary">#}
+{#                Add Stop#}
+{#            </button>#}
+{##}
+{#        </form>#}
+{##}
+{#    </div>#}
+{#</div>#}
+{##}
+{#<script>#}
+{#var defaultLat = 10.8505;#}
+{#var defaultLng = 76.2711;#}
+{#var map, marker;#}
+{#var mapInitialized = false;#}
+{##}
+{#function toggleMap() {#}
+{#    var container = document.getElementById("map-container");#}
+{#    if (container.style.display === "none") {#}
+{#        container.style.display = "block";#}
+{#        if (!mapInitialized) {#}
+{#            initMap();#}
+{#            mapInitialized = true;#}
+{#        }#}
+{#    } else {#}
+{#        container.style.display = "none";#}
+{#    }#}
+{#}#}
+{##}
+{#function initMap() {#}
+{#    map = L.map('map').setView([defaultLat, defaultLng], 10);#}
+{##}
+{#    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {#}
+{#        attribution: '© OpenStreetMap'#}
+{#    }).addTo(map);#}
+{##}
+{#    marker = L.marker([defaultLat, defaultLng], { draggable: true }).addTo(map);#}
+{##}
+{#    marker.on('dragend', function () {#}
+{#        var latlng = marker.getLatLng();#}
+{#        document.getElementById("latitude").value = latlng.lat.toFixed(6);#}
+{#        document.getElementById("longitude").value = latlng.lng.toFixed(6);#}
+{#    });#}
+{##}
+{#    map.on('click', function (e) {#}
+{#        marker.setLatLng(e.latlng);#}
+{#        document.getElementById("latitude").value = e.latlng.lat.toFixed(6);#}
+{#        document.getElementById("longitude").value = e.latlng.lng.toFixed(6);#}
+{#    });#}
+{##}
+{#    document.getElementById("latitude").value = defaultLat;#}
+{#    document.getElementById("longitude").value = defaultLng;#}
+{#}#}
+{#</script>#}
+{##}
+{#</body>#}
+{#{% endblock %}#}
+
+
+
+{% extends 'admin/home.html' %}
+{% block body %}
+
+<br><br><br><br><br>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+function validateLatLng() {
+    const lat = document.getElementById("latitude").value.trim();
+    const lng = document.getElementById("longitude").value.trim();
+    if (lat === "" || lng === "") {
+        alert("Please select location on map");
+        return false;
+    }
+    return true;
+}
+</script>
+
+<style>
+.edit-page{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.edit-card{
+    width:520px;
+    background:rgba(0,0,0,0.65);
+    backdrop-filter:blur(14px);
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 0 45px rgba(34,247,255,0.25);
+}
+
+.edit-card h2{
+    text-align:center;
+    color:#22f7ff;
+    margin-bottom:25px;
+    letter-spacing:1px;
+}
+
+.mb-3{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:18px;
+}
+
+.mb-3 label{
+    width:120px;
+    margin:0;
+    color:#e5e7eb;
+}
+
+.form-control{
+    flex:1;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(34,247,255,0.4);
+    color:#fff;
+    border-radius:10px;
+    padding:10px;
+}
+
+.form-control:focus{
+    outline:none;
+    box-shadow:0 0 12px rgba(34,247,255,0.6);
+    border-color:#22f7ff;
+}
+
+.btn-outline-primary{
+    border:1px solid rgba(34,247,255,0.5);
+    color:#22f7ff;
+    border-radius:12px;
+}
+
+.btn-outline-primary:hover{
+    background:rgba(34,247,255,0.15);
+    box-shadow:0 0 12px rgba(34,247,255,0.6);
+}
+
+.btn-primary{
+    background:linear-gradient(135deg,#22f7ff,#7c7cff);
+    border:none;
+    padding:10px 35px;
+    border-radius:14px;
+    color:#000;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+.btn-primary:hover{
+    box-shadow:0 0 18px rgba(34,247,255,0.8);
+}
+
+#map{
+    height:400px;
+    width:100%;
+    border-radius:12px;
+}
+</style>
+
+<body>
+{% for i in messages %}
+    <p style="color:#00ffff; text-align:center;">{{ i }}</p>
+{% endfor %}
+
+<div class="edit-page">
+    <div class="edit-card">
+
+        <h2>Add Stop</h2>
+
+        <form method="POST"
+              action="/myapp/add_stop_post/"
+              onsubmit="return validateLatLng()">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label>Stop Name</label>
+                <input type="text" name="stop_name" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Latitude</label>
+                <input type="text" id="latitude" name="latitude" class="form-control" readonly required>
+            </div>
+
+            <div class="mb-3">
+                <label>Longitude</label>
+                <input type="text" id="longitude" name="longitude" class="form-control" readonly required>
+            </div>
+
+            <div class="text-center mb-3">
+                <button type="button"
+                        class="btn btn-outline-primary"
+                        onclick="toggleMap()">
+                    📍 Select on Map
+                </button>
+            </div>
+
+            <div id="map-container" style="display:none;" class="mb-4">
+                <div id="map"></div>
+            </div>
+
+            <input type="hidden" name="id" value="{{ i.id }}">
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary">
+                    Add Stop
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+var defaultLat = 10.8505;
+var defaultLng = 76.2711;
+var map, marker;
+var mapInitialized = false;
+
+function toggleMap() {
+    var container = document.getElementById("map-container");
+    if (container.style.display === "none") {
+        container.style.display = "block";
+        if (!mapInitialized) {
+            initMap();
+            mapInitialized = true;
+        }
+    } else {
+        container.style.display = "none";
+    }
+}
+
+function initMap() {
+    map = L.map('map').setView([defaultLat, defaultLng], 10);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    marker = L.marker([defaultLat, defaultLng], { draggable: true }).addTo(map);
+
+    marker.on('dragend', function () {
+        var latlng = marker.getLatLng();
+        document.getElementById("latitude").value = latlng.lat.toFixed(6);
+        document.getElementById("longitude").value = latlng.lng.toFixed(6);
+    });
+
+    map.on('click', function (e) {
+        marker.setLatLng(e.latlng);
+        document.getElementById("latitude").value = e.latlng.lat.toFixed(6);
+        document.getElementById("longitude").value = e.latlng.lng.toFixed(6);
+    });
+
+    document.getElementById("latitude").value = defaultLat;
+    document.getElementById("longitude").value = defaultLng;
+}
+</script>
+
+</body>
+
+<br><br><br><br><br>
+
+{% endblock %}
